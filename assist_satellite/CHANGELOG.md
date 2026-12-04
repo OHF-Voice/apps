@@ -3,8 +3,9 @@
 # 2.0.0
 
 - Update to linux-voice-assistant [2.0.0](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.0.0)
-- Initial sendspin support: [#638](https://github.com/OHF-Voice/linux-voice-assistant/pull/638)
-- Timers can countdown and ring locally even when HA is disconnected: [#417](https://github.com/OHF-Voice/linux-voice-assistant/pull/417)
+- Wake word directory layout with internal, downloaded and custom [#591](https://github.com/OHF-Voice/linux-voice-assistant/pull/591)
+- Initial sendspin support [#638](https://github.com/OHF-Voice/linux-voice-assistant/pull/638)
+- Timers can countdown and ring locally even when HA is disconnected [#417](https://github.com/OHF-Voice/linux-voice-assistant/pull/417)
 
 # 1.1.18
 

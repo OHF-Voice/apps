@@ -116,12 +116,15 @@ if bashio::config.false 'enable_sendspin_bridge'; then
 else
     extra_args+=('--sendspin-player-duck-mode' "$(bashio::config 'sendspin_player_duck_mode')")
 
-    declare sendspin_control_dir=''
+    declare sendspin_control_dir='/run/sendspin-cli/socket'
     if bashio::config.has_value 'sendspin_control_dir'; then
         sendspin_control_dir="$(bashio::config 'sendspin_control_dir')"
-    else
-        # The Local Audio app places control.sock in its own config folder,
-        # which is available here read-only below /addon_configs.
+    fi
+
+    # The Local Audio app places control.sock in its own config folder, which
+    # is available here read-only below /addon_configs. Look there when the
+    # configured directory has no socket.
+    if [[ ! -S "${sendspin_control_dir}/control.sock" ]]; then
         declare -a sendspin_sockets=()
         declare sendspin_socket
         for sendspin_socket in /addon_configs/*/control.sock; do
@@ -143,10 +146,8 @@ else
         fi
     fi
 
-    if [[ -n "${sendspin_control_dir}" ]]; then
-        bashio::log.info "Using the Sendspin control socket in ${sendspin_control_dir}"
-        extra_args+=('--sendspin-control-dir' "${sendspin_control_dir}")
-    fi
+    bashio::log.info "Using the Sendspin control directory ${sendspin_control_dir}"
+    extra_args+=('--sendspin-control-dir' "${sendspin_control_dir}"
 fi
 
 # Wake words (LVA >= 2.0.0 directory layout):

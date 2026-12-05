@@ -22,8 +22,20 @@ if bashio::config.true 'enable_thinking_sound'; then
 fi
 
 # Listen during wake sound (Start listening while the wake sound is still playing)
-if bashio::config.true '--listen-during-wake-sound'; then
+if bashio::config.true 'listen_during_wake_sound'; then
     extra_args+=('--listen-during-wake-sound')
+fi
+
+# Second default wake word (second assistant)
+if bashio::config.has_value 'wake_word_2'; then
+    extra_args+=('--wake-model-2' "$(bashio::config 'wake_word_2')")
+fi
+
+# mDNS announcement (LVA >= 2.0.0, enabled by default upstream).
+# Home Assistant is still told about the satellite through Supervisor
+# discovery, see the discovery service.
+if bashio::config.false 'enable_zeroconf'; then
+    extra_args+=('--enable-zeroconf' '0')
 fi
 
 # Optional friendly name (auto-generated from MAC if empty)
@@ -50,6 +62,12 @@ declare audio_output_device
 audio_output_device="$(bashio::config 'audio_output_device')"
 if [[ -n "${audio_output_device}" ]]; then
     extra_args+=('--audio-output-device' "${audio_output_device}")
+fi
+
+declare music_output_device
+music_output_device="$(bashio::config 'music_output_device')"
+if [[ -n "${music_output_device}" ]]; then
+    extra_args+=('--music-output-device' "${music_output_device}")
 fi
 
 declare auto_gain_control
@@ -87,6 +105,66 @@ if bashio::config.true 'disable_peripheral_api'; then
     extra_args+=('--disable-peripheral-api')
 fi
 
+# Music ducking: lower the volume of the music player (duck) or pause it
+extra_args+=('--mpv-player-duck-mode' "$(bashio::config 'mpv_player_duck_mode')")
+
+# Sendspin bridge: control a Sendspin player (e.g. the Local Audio app) and
+# duck it while the assistant talks, an announcement plays or a timer rings.
+# The bridge is enabled by default upstream, so only pass the flag to turn it off.
+if bashio::config.false 'enable_sendspin_bridge'; then
+    extra_args+=('--enable-sendspin-bridge' '0')
+else
+    extra_args+=('--sendspin-player-duck-mode' "$(bashio::config 'sendspin_player_duck_mode')")
+
+    declare sendspin_control_dir=''
+    if bashio::config.has_value 'sendspin_control_dir'; then
+        sendspin_control_dir="$(bashio::config 'sendspin_control_dir')"
+    else
+        # The Local Audio app places control.sock in its own config folder,
+        # which is available here read-only below /addon_configs.
+        declare -a sendspin_sockets=()
+        declare sendspin_socket
+        for sendspin_socket in /addon_configs/*/control.sock; do
+            if [[ -S "${sendspin_socket}" ]]; then
+                sendspin_sockets+=("${sendspin_socket}")
+            fi
+        done
+
+        if [[ "${#sendspin_sockets[@]}" -gt 0 ]]; then
+            sendspin_control_dir="$(dirname "${sendspin_sockets[0]}")"
+            if [[ "${#sendspin_sockets[@]}" -gt 1 ]]; then
+                bashio::log.warning \
+                    "Found more than one Sendspin control socket, using ${sendspin_sockets[0]}." \
+                    "Set the 'sendspin_control_dir' option to choose another one."
+            fi
+        else
+            bashio::log.info \
+                "No Sendspin player found. Install and start the Local Audio app, then restart this app to duck its music."
+        fi
+    fi
+
+    if [[ -n "${sendspin_control_dir}" ]]; then
+        bashio::log.info "Using the Sendspin control socket in ${sendspin_control_dir}"
+        extra_args+=('--sendspin-control-dir' "${sendspin_control_dir}")
+    fi
+fi
+
+# Wake words (LVA >= 2.0.0 directory layout):
+#   <root>/internal    bundled with this app, refreshed on every start
+#   <root>/downloaded  wake words downloaded from Home Assistant
+#   <root>/custom      your own wake words
+# Each folder has a microwakeword and an openwakeword subfolder. The root lives
+# in /share so downloaded and custom wake words survive updates and can be
+# edited with the Samba or SSH apps.
+declare -r wake_word_root='/share/assist_satellite/wakewords'
+mkdir -p \
+    "${wake_word_root}/downloaded/microwakeword" \
+    "${wake_word_root}/downloaded/openwakeword" \
+    "${wake_word_root}/custom/microwakeword" \
+    "${wake_word_root}/custom/openwakeword"
+rm -rf "${wake_word_root}/internal"
+cp -a /usr/src/wakewords/internal "${wake_word_root}/internal"
+
 exec python3 -m linux_voice_assistant \
     --port "$(bashio::config 'port')" \
     --wake-model "$(bashio::config 'wake_word')" \
@@ -94,7 +172,7 @@ exec python3 -m linux_voice_assistant \
     --refractory-seconds "$(bashio::config 'refractory_seconds')" \
     --continue-conversation-delay "$(bashio::config 'continue_conversation_delay')" \
     --mic-volume "$(bashio::config 'mic_volume')" \
-    --wake-word-dir /usr/src/wakewords \
+    --wake-word-root-dir "${wake_word_root}" \
     --wakeup-sound "$(bashio::config 'wakeup_sound')" \
     --timer-finished-sound "$(bashio::config 'timer_sound')" \
     --processing-sound "$(bashio::config 'processing_sound')" \
@@ -105,6 +183,5 @@ exec python3 -m linux_voice_assistant \
     --button-long-press-sound "$(bashio::config 'button_long_press_sound')" \
     --pipeline-ended-sound "$(bashio::config 'pipeline_ended_sound')" \
     --preferences-file "$(bashio::config 'preferences_file')" \
-    --download-dir "$(bashio::config 'download_dir')" \
     --timer-max-ring-seconds "$(bashio::config 'timer_max_ring_seconds')" \
     "${extra_args[@]}"

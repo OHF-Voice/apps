@@ -40,7 +40,7 @@ options:
   enable_zeroconf: true
   mpv_player_duck_mode: "duck"
   enable_sendspin_bridge: true
-  sendspin_control_dir: ""
+  sendspin_control_dir: "/run/sendspin-cli/socket"
   sendspin_player_duck_mode: "pulse"
   peripheral_host: "0.0.0.0"
   peripheral_port: 6055
@@ -79,7 +79,7 @@ schema:
   enable_zeroconf: bool
   mpv_player_duck_mode: "list(duck|pause)"
   enable_sendspin_bridge: bool
-  sendspin_control_dir: str?
+  sendspin_control_dir: str
   sendspin_player_duck_mode: "list(pulse|stop|duck)"
   peripheral_host: str
   peripheral_port: int

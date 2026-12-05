@@ -24,12 +24,26 @@ configuration:
     description: >-
       mpv audio device name for sound output. Leave empty to use the system
       default output. Run with debug logging to list available devices.
+  music_output_device:
+    name: Music output device
+    description: >-
+      mpv audio device name used only for music and media playback. Leave empty
+      to use the same device as the audio output device.
   wake_word:
     name: Wake word
     description: >-
-      ID of the wake word model to activate the assistant (default:
-      okay_nabu). The available wake words are determined by the models
-      bundled with the image or downloaded from Home Assistant.
+      File name of the wake word model to activate the assistant (default:
+      okay_nabu). The available wake words are the models bundled with the app,
+      the ones downloaded from Home Assistant and your own custom models.
+  wake_word_2:
+    name: Second wake word
+    description: >-
+      File name of the wake word model for the second assistant. Leave empty to
+      use the default of the satellite.
+  stop_word:
+    name: Stop word
+    description: >-
+      Wake word to stop the assistant from listening or speaking (default: stop).
   refractory_seconds:
     name: Refractory period
     description: >-
@@ -44,23 +58,26 @@ configuration:
     description: >-
       Play a short processing sound while the assistant is thinking. Can also
       be toggled at runtime from the Home Assistant device page.
-  debug_logging:
-    name: Debug logging
+  listen_during_wake_sound:
+    name: Listen during wake sound
     description: >-
-      Enable verbose debug logging.
+      Start listening while the wake sound is still playing. Disabled by
+      default.
+  wakeup_sound:
+    name: Wake sound
+    description: >-
+      Path to a custom sound file to play when the wake word is detected. The
+      default is included with linux voice assistant.
   processing_sound:
     name: Processing sound
     description: >-
-      Path to a custom sound file to play while the assistant is processing a
-      command. The default sound is a short chime included with linux voice assistant.
-  stop_word:
-    name: Stop word
-    description: >-
-      Wake word to stop the assistant from listening or speaking (default: stop).
+      Sound played while assistant is processing (default:
+      `/usr/src/sounds/processing.wav`).
   timer_sound:
     name: Timer sound
     description: >-
-      Path to a custom sound file to play when a timer finishes. The default is included with linux voice assistant.
+      Sound file played when timer finishes (default:
+      `/usr/src/sounds/timer_finished.flac`).
   timer_max_ring_seconds:
     name: Timer max ring seconds
     description: >-
@@ -77,19 +94,36 @@ configuration:
     name: Microphone auto gain
     description: >-
       Level of automatic gain control to apply to the microphone input (0-31, default: 0).
-  wakeup_sound:
-    name: Wake sound
+  enable_zeroconf:
+    name: Announce via mDNS
     description: >-
-      Path to a custom sound file to play when the wake word is detected. The
-      default is included with linux voice assistant.
-  processing_sound:
-    name: Processing sound
+      Announce the satellite on the network via mDNS (default: enabled). Turn
+      this off if you do not want the satellite to open mDNS sockets. Home
+      Assistant still discovers the app through the Supervisor.
+  mpv_player_duck_mode:
+    name: Music ducking mode
     description: >-
-      Sound played while assistant is processing (default: `sounds/processing.wav`).
-  timer_sound:
-    name: Timer sound
+      What happens to the music of the satellite while the assistant is
+      talking, an announcement is playing or a timer is ringing. `duck` lowers
+      the volume (default), `pause` pauses the music and resumes it afterwards.
+  enable_sendspin_bridge:
+    name: Sendspin bridge
     description: >-
-      Sound file played when timer finishes (default: `sounds/timer_finished.flac`).
+      Control a Sendspin player running beside the satellite (for example the
+      Local Audio app) and duck it while the assistant is active (default:
+      enabled). If no Sendspin player is found, this has no effect.
+  sendspin_control_dir:
+    name: Sendspin control directory
+    description: >-
+      Directory that contains the `control.sock` of the Sendspin player. Leave
+      empty to detect the Local Audio app automatically.
+  sendspin_player_duck_mode:
+    name: Sendspin ducking mode
+    description: >-
+      How the Sendspin player is ducked. `pulse` lowers its PulseAudio stream
+      to 50% (default, needs the Sendspin player to play through the Home
+      Assistant audio system), `duck` lowers the volume of the player and its
+      Sendspin group, `stop` stops the player and restarts it afterwards.
   button_double_press_sound:
     name: Button double press sound
     description: >-
@@ -114,18 +148,14 @@ configuration:
       default is included with linux voice assistant.
   pipeline_ended_sound:
     name: Pipeline ended sound
-    description: >
-      Sound played when the voice pipeline ends without a response (e.g. no speech detected).
+    description: >-
+      Sound played when the voice pipeline ends without a response (e.g. no
+      speech detected).
   preferences_file:
     name: Preferences file
     description: >-
       Path to the JSON file used to persist runtime preferences, such as
       volume, across restarts.
-  download_dir:
-    name: Download directory
-    description: >-
-      Directory to store custom wake word models downloaded from Home
-      Assistant.
   peripheral_host:
     name: Peripheral API host
     description: >-
@@ -144,15 +174,15 @@ configuration:
     name: Peripheral startup wait
     description: >-
       Seconds to wait for peripherals to register entities (default: `2.0`)
-  listen_during_wake_word:
-    name: Listen during wake word
-    description: >-
-      Start listening while the wake  is still playing. Disabled by default.
   disable_peripheral_api:
     name: Disable peripheral API
     description: >-
       Turn off the peripheral WebSocket API entirely. Enable this if you do not
       use external LED or button hardware.
+  debug_logging:
+    name: Debug logging
+    description: >-
+      Enable verbose debug logging.
   enable_colored_debug:
     name: Colored debug logging
     description: >-

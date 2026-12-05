@@ -115,8 +115,9 @@ configuration:
   sendspin_control_dir:
     name: Sendspin control directory
     description: >-
-      Directory that contains the `control.sock` of the Sendspin player. Leave
-      empty to detect the Local Audio app automatically.
+      Directory that contains the `control.sock` of the Sendspin player
+      (default: `/run/sendspin-cli/socket`). If it contains no `control.sock`, the
+      Local Audio app is detected automatically.
   sendspin_player_duck_mode:
     name: Sendspin ducking mode
     description: >-

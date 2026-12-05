@@ -13,13 +13,18 @@ discovery:
   - esphome
 map:
   - share:rw
+  # Read-only access to the config folders of other apps. Needed to reach the
+  # Sendspin control socket of the Local Audio app (control.sock).
+  - all_addon_configs:ro
 options:
   name: ""
   port: 6053
   audio_input_device: ""
   audio_input_block_size: 1024
-  audio_output_device: ""  
+  audio_output_device: ""
+  music_output_device: ""
   wake_word: "okay_nabu"
+  wake_word_2: ""
   stop_word: "stop"
   refractory_seconds: 2.0
   continue_conversation_delay: 0.5
@@ -32,28 +37,34 @@ options:
   mic_volume: 1.0
   mic_noise_suppression: 0
   mic_auto_gain: 0
+  enable_zeroconf: true
+  mpv_player_duck_mode: "duck"
+  enable_sendspin_bridge: true
+  sendspin_control_dir: ""
+  sendspin_player_duck_mode: "pulse"
   peripheral_host: "0.0.0.0"
   peripheral_port: 6055
   peripheral_startup_wait: 2.0
   peripheral_volume_step: 0.05
-  disable_peripheral_api: false  
+  disable_peripheral_api: false
   debug_logging: false
   enable_colored_debug: false
   mute_sound: "/usr/src/sounds/mute_switch_on.flac"
   unmute_sound: "/usr/src/sounds/mute_switch_off.flac"
   button_double_press_sound: "sounds/button_double_press.flac"
   button_triple_press_sound: "sounds/button_triple_press.flac"
-  button_long_press_sound: "sounds/button_long_press.flac"  
+  button_long_press_sound: "sounds/button_long_press.flac"
   pipeline_ended_sound: "sounds/pipeline_ended_low.flac"
   preferences_file: "/share/assist_satellite/preferences.json"
-  download_dir: "/share/assist_satellite/local"
 schema:
   name: str?
   port: int
   audio_input_device: str?
   audio_input_block_size: int
-  audio_output_device: str?  
+  audio_output_device: str?
+  music_output_device: str?
   wake_word: str
+  wake_word_2: str?
   stop_word: str
   refractory_seconds: float
   continue_conversation_delay: float
@@ -65,6 +76,11 @@ schema:
   mic_volume: float
   mic_noise_suppression: "int(0,4)"
   mic_auto_gain: "int(0,31)"
+  enable_zeroconf: bool
+  mpv_player_duck_mode: "list(duck|pause)"
+  enable_sendspin_bridge: bool
+  sendspin_control_dir: str?
+  sendspin_player_duck_mode: "list(pulse|stop|duck)"
   peripheral_host: str
   peripheral_port: int
   peripheral_volume_step: "float(0,1)"
@@ -80,7 +96,6 @@ schema:
   button_long_press_sound: str
   pipeline_ended_sound: str
   preferences_file: str
-  download_dir: str
 audio: true
 host_network: true
 homeassistant: 2026.3.0

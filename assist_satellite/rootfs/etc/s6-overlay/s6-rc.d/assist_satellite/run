@@ -147,7 +147,7 @@ else
     fi
     if [[ -n "${sendspin_control_dir}" ]]; then
         bashio::log.info "Using the Sendspin control directory ${sendspin_control_dir}"
-        extra_args+=('--sendspin-control-dir' "${sendspin_control_dir}"
+        extra_args+=('--sendspin-control-dir' "${sendspin_control_dir}")
     fi
 fi
 

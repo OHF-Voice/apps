@@ -1,4 +1,8 @@
-# Changelog
+## Changelog
+
+# 2.1.0
+
+- Update to linux-voice-assistant [2.1.0](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.1.0)
 
 # 2.0.0
 

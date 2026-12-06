@@ -317,6 +317,8 @@ been observed upstream but not confirmed in the player sources.
   the Home Assistant audio output. Enable `debug_logging` for details.
 - **Turn it off:** set `enable_sendspin_bridge` to `false`.
 
+</details>
+
 ## Support
 
 Got questions?

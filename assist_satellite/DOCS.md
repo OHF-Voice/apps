@@ -245,7 +245,7 @@ name without extension. If the same model exists in more than one folder,
 > again in each select. If a select keeps showing the old name, set it to
 > "No wake word" once and then choose the wake word.
 
-## Sendspin and the Local Audio app
+## Using Assist Satellite with the Local Audio app (Sendspin)
 
 [Sendspin](https://sendspin-audio.com) is the playback and synchronization
 protocol built into [Music Assistant](https://music-assistant.io). The
@@ -258,7 +258,7 @@ announcement is playing or a timer is ringing, the music is lowered to 50%
 (ducked) and restored afterwards. Without this, the music would drown out the
 assistant.
 
-With the bridge active:
+With the sendspin bridge active:
 
 - The media player of the satellite reports `playing` while the Sendspin player
   plays and `idle` otherwise.
@@ -267,7 +267,10 @@ With the bridge active:
 - `media_player.play_media` with `sendspin://current` resumes the player. Other
   `sendspin://` URLs are ignored with a warning.
 
-### How it works
+</details>
+
+<details>
+<summary><b>How it works</b></summary>
 
 The Local Audio app places a control socket (`control.sock`) in its own config
 folder. This app has read-only access to the config folders of other apps
@@ -280,38 +283,10 @@ apps share.
 > Anything that can reach `control.sock` can control the player and read its
 > pairing token. Only install apps you trust next to the Local Audio app.
 
-### Install and configure the Local Audio app
+</details>
 
-1. In Home Assistant, go to **Settings → Apps → Install app**, open the menu
-   (⋮) and choose **Repositories**. Add
-   `https://github.com/music-assistant/local-audio-addon`.
-2. Install **Local Audio** and start it. Pick the output your speakers are
-   connected to under **Settings → Apps → Local Audio → Audio**. Use the same
-   output as for the Assist Satellite app so the music and the assistant come
-   from the same speaker.
-3. Open Music Assistant. The player appears by itself, named after your
-   machine (usually `homeassistant`). Set the **Player name** option of the
-   Local Audio app to something better. If Music Assistant runs as an app on
-   the same Home Assistant system, it pairs with the player automatically. For a
-   Music Assistant on another machine, follow the pairing steps in the
-   [Local Audio documentation](https://github.com/music-assistant/local-audio-addon/blob/main/local_audio/README.md#pairing-with-music-assistant).
-4. **Restart Assist Satellite.** On startup it looks for the Local Audio socket
-   and logs `Using the Sendspin control socket in …` when it is found. If it
-   logs `No Sendspin player found`, start Local Audio first and restart the
-   satellite.
-
-The Local Audio app needs a Music Assistant that supports Sendspin 1.0.0-rc1
-(aiosendspin 10 or later) and is currently marked experimental.
-
-Nothing else has to be configured. The default options are:
-
-```yaml
-enable_sendspin_bridge: true
-sendspin_control_dir: ""
-sendspin_player_duck_mode: pulse
-```
-
-### Choosing the ducking mode
+<details>
+<summary><b>Choosing the ducking mode</b></summary>
 
 - **`pulse`** (default) lowers the audio stream of the Sendspin player on this
   machine to 50%. The Local Audio app has to play through the Home Assistant
@@ -326,7 +301,10 @@ The Local Audio app passes stream volume changes on to its Sendspin group, so in
 `pulse` mode other players in the same group may be lowered as well. This has
 been observed upstream but not confirmed in the player sources.
 
-### Troubleshooting
+</details>
+
+<details>
+<summary><b>Troubleshooting</b></summary>
 
 - **No ducking and `No Sendspin player found` in the log:** the Local Audio app
   was not running or not installed when the satellite started. Start it and

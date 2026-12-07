@@ -33,6 +33,106 @@ Assistant device page:
 - **Wake Word Sensitivity** — set the sensitivity of each assistant's wake word detection to reduce false positives or missed detections (lower cutoff means more sensitive, higher means less sensitive)
 - **Stop Word Sensitivity** — set the sensitivity of the stop word detection to reduce false positives or missed detections (lower cutoff means more sensitive, higher means less sensitive)
 
+## Wake words
+
+Since Linux Voice Assistant 2.0.0 wake words are read from three folders, each
+with a `microwakeword` and an `openwakeword` subfolder. In this app they are
+located in `/share/assist_satellite/wakewords`:
+
+| Folder       | Content                                              |
+| ------------ | ---------------------------------------------------- |
+| `internal`   | Wake words bundled with the app. Replaced on every start, do not put files here. |
+| `downloaded` | Wake words that Home Assistant sent to the satellite. |
+| `custom`     | Your own wake words.                                 |
+
+To use your own wake word, copy the model (`.tflite`) and its `.json` file to
+`/share/assist_satellite/wakewords/custom/microwakeword` (or `openwakeword`),
+for example with the Samba share or SSH app, and set `wake_word` to its file
+name without extension. If the same model exists in more than one folder,
+`custom` wins over `downloaded`, which wins over `internal`.
+
+> [!NOTE]
+> **Updating from a version before 2.0.0?** The old `download_dir` option and
+> the folder `/share/assist_satellite/local` are no longer used. Wake words that
+> Home Assistant sent before are downloaded again. Home Assistant may still show
+> "No wake word" or an old name in the wake word selects: choose the wake word
+> again in each select. If a select keeps showing the old name, set it to
+> "No wake word" once and then choose the wake word.
+
+## Using Assist Satellite with the Local Audio app (Sendspin)
+
+[Sendspin](https://sendspin-audio.com) is the playback and synchronization
+protocol built into [Music Assistant](https://music-assistant.io). The
+[Local Audio](https://github.com/music-assistant/local-audio-addon/blob/main/local_audio/README.md)
+app turns the Home Assistant machine into a Music Assistant player, so music
+can play on the same speaker that the satellite uses.
+
+Assist Satellite can control such a player. While the assistant is talking, an
+announcement is playing or a timer is ringing, the music is lowered to 50%
+(ducked) and restored afterwards. Without this, the music would drown out the
+assistant.
+
+With the sendspin bridge active:
+
+- The media player of the satellite reports `playing` while the Sendspin player
+  plays and `idle` otherwise.
+- Play, pause, stop, volume and mute from Home Assistant and from peripherals
+  reach the Sendspin player.
+- `media_player.play_media` with `sendspin://current` resumes the player. Other
+  `sendspin://` URLs are ignored with a warning.
+
+</details>
+
+<details>
+<summary><b>How it works</b></summary>
+
+The Local Audio app places a control socket (`control.sock`) in its own config
+folder. This app has read-only access to the config folders of other apps
+(`/addon_configs`), finds the socket there, and uses it to read the playback
+state and to send commands. In the default `pulse` mode, it additionally lowers
+the volume of the player's stream in the Home Assistant audio system, which both
+apps share.
+
+> [!NOTE]
+> Anything that can reach `control.sock` can control the player and read its
+> pairing token. Only install apps you trust next to the Local Audio app.
+
+</details>
+
+<details>
+<summary><b>Choosing the ducking mode</b></summary>
+
+- **`pulse`** (default) lowers the audio stream of the Sendspin player on this
+  machine to 50%. The Local Audio app has to play through the Home Assistant
+  audio system, which it does as an app. The volume you had before is stored in
+  the preferences file and restored afterwards, and a volume you change
+  yourself while ducking is respected. Ducking sets all channels to the same
+  level, so a stream balance is lost.
+- **`duck`** lowers the volume of the player and its Sendspin group to 50%.
+- **`stop`** stops the player and starts it again when the assistant is done.
+
+The Local Audio app passes stream volume changes on to its Sendspin group, so in
+`pulse` mode other players in the same group may be lowered as well. This has
+been observed upstream but not confirmed in the player sources.
+
+</details>
+
+<details>
+<summary><b>Troubleshooting</b></summary>
+
+- **No ducking and `No Sendspin player found` in the log:** the Local Audio app
+  was not running or not installed when the satellite started. Start it and
+  restart Assist Satellite. If you run the player somewhere else, set
+  `sendspin_control_dir` to the folder that contains `control.sock`.
+- **More than one socket found:** the first one is used and a warning is
+  logged. Set `sendspin_control_dir` to choose one.
+- **The satellite finds the player but the music is not lowered:** make sure
+  `sendspin_player_duck_mode` is `pulse` and the Local Audio app plays through
+  the Home Assistant audio output. Enable `debug_logging` for details.
+- **Turn it off:** set `enable_sendspin_bridge` to `false`.
+
+</details>
+
 ## Configuration
 
 ### Option: `name`
@@ -218,106 +318,6 @@ Enable verbose debug logging.
 ### Option: `enable_colored_debug`
 
 Print colored DEBUG messages to console. Disabled by default.
-
-## Wake words
-
-Since Linux Voice Assistant 2.0.0 wake words are read from three folders, each
-with a `microwakeword` and an `openwakeword` subfolder. In this app they are
-located in `/share/assist_satellite/wakewords`:
-
-| Folder       | Content                                              |
-| ------------ | ---------------------------------------------------- |
-| `internal`   | Wake words bundled with the app. Replaced on every start, do not put files here. |
-| `downloaded` | Wake words that Home Assistant sent to the satellite. |
-| `custom`     | Your own wake words.                                 |
-
-To use your own wake word, copy the model (`.tflite`) and its `.json` file to
-`/share/assist_satellite/wakewords/custom/microwakeword` (or `openwakeword`),
-for example with the Samba share or SSH app, and set `wake_word` to its file
-name without extension. If the same model exists in more than one folder,
-`custom` wins over `downloaded`, which wins over `internal`.
-
-> [!NOTE]
-> **Updating from a version before 2.0.0?** The old `download_dir` option and
-> the folder `/share/assist_satellite/local` are no longer used. Wake words that
-> Home Assistant sent before are downloaded again. Home Assistant may still show
-> "No wake word" or an old name in the wake word selects: choose the wake word
-> again in each select. If a select keeps showing the old name, set it to
-> "No wake word" once and then choose the wake word.
-
-## Using Assist Satellite with the Local Audio app (Sendspin)
-
-[Sendspin](https://sendspin-audio.com) is the playback and synchronization
-protocol built into [Music Assistant](https://music-assistant.io). The
-[Local Audio](https://github.com/music-assistant/local-audio-addon/blob/main/local_audio/README.md)
-app turns the Home Assistant machine into a Music Assistant player, so music
-can play on the same speaker that the satellite uses.
-
-Assist Satellite can control such a player. While the assistant is talking, an
-announcement is playing or a timer is ringing, the music is lowered to 50%
-(ducked) and restored afterwards. Without this, the music would drown out the
-assistant.
-
-With the sendspin bridge active:
-
-- The media player of the satellite reports `playing` while the Sendspin player
-  plays and `idle` otherwise.
-- Play, pause, stop, volume and mute from Home Assistant and from peripherals
-  reach the Sendspin player.
-- `media_player.play_media` with `sendspin://current` resumes the player. Other
-  `sendspin://` URLs are ignored with a warning.
-
-</details>
-
-<details>
-<summary><b>How it works</b></summary>
-
-The Local Audio app places a control socket (`control.sock`) in its own config
-folder. This app has read-only access to the config folders of other apps
-(`/addon_configs`), finds the socket there, and uses it to read the playback
-state and to send commands. In the default `pulse` mode, it additionally lowers
-the volume of the player's stream in the Home Assistant audio system, which both
-apps share.
-
-> [!NOTE]
-> Anything that can reach `control.sock` can control the player and read its
-> pairing token. Only install apps you trust next to the Local Audio app.
-
-</details>
-
-<details>
-<summary><b>Choosing the ducking mode</b></summary>
-
-- **`pulse`** (default) lowers the audio stream of the Sendspin player on this
-  machine to 50%. The Local Audio app has to play through the Home Assistant
-  audio system, which it does as an app. The volume you had before is stored in
-  the preferences file and restored afterwards, and a volume you change
-  yourself while ducking is respected. Ducking sets all channels to the same
-  level, so a stream balance is lost.
-- **`duck`** lowers the volume of the player and its Sendspin group to 50%.
-- **`stop`** stops the player and starts it again when the assistant is done.
-
-The Local Audio app passes stream volume changes on to its Sendspin group, so in
-`pulse` mode other players in the same group may be lowered as well. This has
-been observed upstream but not confirmed in the player sources.
-
-</details>
-
-<details>
-<summary><b>Troubleshooting</b></summary>
-
-- **No ducking and `No Sendspin player found` in the log:** the Local Audio app
-  was not running or not installed when the satellite started. Start it and
-  restart Assist Satellite. If you run the player somewhere else, set
-  `sendspin_control_dir` to the folder that contains `control.sock`.
-- **More than one socket found:** the first one is used and a warning is
-  logged. Set `sendspin_control_dir` to choose one.
-- **The satellite finds the player but the music is not lowered:** make sure
-  `sendspin_player_duck_mode` is `pulse` and the Local Audio app plays through
-  the Home Assistant audio output. Enable `debug_logging` for details.
-- **Turn it off:** set `enable_sendspin_bridge` to `false`.
-
-</details>
 
 ## Support
 

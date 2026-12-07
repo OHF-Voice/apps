@@ -277,7 +277,7 @@ talking, an announcement is playing or a timer is ringing:
   paused stays paused.
 
 This only affects the satellite's own media player. To duck a Sendspin player
-such as the Local Audio app, see [Sendspin](#sendspin-and-the-local-audio-app).
+such as the Local Audio app, see [Sendspin](#using-assist-satellite-with-the-local-audio-app-sendspin).
 
 </details>
 
@@ -288,7 +288,7 @@ such as the Local Audio app, see [Sendspin](#sendspin-and-the-local-audio-app).
 
 Control a Sendspin player running beside the satellite and duck it while the
 assistant is active (default: `true`). Without a Sendspin player this option has
-no effect. See [Sendspin](#sendspin-and-the-local-audio-app).
+no effect. See [Sendspin](#using-assist-satellite-with-the-local-audio-app-sendspin).
 
 ### Option: `sendspin_control_dir`
 

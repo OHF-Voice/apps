@@ -135,6 +135,9 @@ been observed upstream but not confirmed in the player sources.
 
 ## Configuration
 
+<details>
+<summary><b>General</b></summary>
+
 ### Option: `name`
 
 Friendly name shown in Home Assistant. Leave empty to auto-generate from MAC address.
@@ -143,6 +146,11 @@ Friendly name shown in Home Assistant. Leave empty to auto-generate from MAC add
 
 TCP port the ESPHome satellite server listens on (default: `6053`). Only change
 this if you run multiple satellites on the same host.
+
+</details>
+
+<details>
+<summary><b>Audio devices and microphone</b></summary>
 
 ### Option: `audio_input_device`
 
@@ -162,6 +170,23 @@ Enable `debug_logging` to list available devices in the log.
 
 mpv audio device name used only for music and media playback. Leave empty to use
 the same device as `audio_output_device`.
+
+### Option: `mic_volume`
+
+Control microphone volume by fixed value (default: `1.0` which is the maximum).
+
+### Option: `mic_noise_suppression`
+
+Microphone noise suppression level (0 is disabled, 4 is max). Disabled by default.
+
+### Option: `mic_auto_gain`
+
+Automatic volume boost for microphone (0 is disabled, 31 dbfs is max). Disabled by default.
+
+</details>
+
+<details>
+<summary><b>Wake words and conversation</b></summary>
 
 ### Option: `wake_word`
 
@@ -186,6 +211,15 @@ Minimum seconds between wake word activations to prevent double-triggers
 ### Option: `continue_conversation_delay`
 
 Delay seconds before mic opens for continued conversation (default: `0.5`).
+
+### Option: `listen_during_wake_sound`
+
+Start listening while the wake sound is still playing. Disabled by default.
+
+</details>
+
+<details>
+<summary><b>Sounds</b></summary>
 
 ### Option: `wakeup_sound`
 
@@ -228,16 +262,10 @@ Sound played when the voice pipeline ends without a response (e.g. no speech det
 Play a short sound while the assistant processes a request (default: `false`).
 Can be toggled at runtime from the Home Assistant device page.
 
-### Option: `listen_during_wake_sound`
+</details>
 
-Start listening while the wake sound is still playing. Disabled by default.
-
-### Option: `enable_zeroconf`
-
-Announce the satellite on the network via mDNS (default: `true`). When turned
-off, the satellite opens no mDNS sockets and is not announced via mDNS. Home
-Assistant still discovers the app through the Supervisor; if that fails, add the
-device manually with the host IP address and port `6053`.
+<details>
+<summary><b>Media playback</b></summary>
 
 ### Option: `mpv_player_duck_mode`
 
@@ -250,6 +278,11 @@ talking, an announcement is playing or a timer is ringing:
 
 This only affects the satellite's own media player. To duck a Sendspin player
 such as the Local Audio app, see [Sendspin](#sendspin-and-the-local-audio-app).
+
+</details>
+
+<details>
+<summary><b>Sendspin bridge</b></summary>
 
 ### Option: `enable_sendspin_bridge`
 
@@ -270,6 +303,18 @@ How the Sendspin player is ducked (default: `pulse`):
 - `duck` lowers the volume of the player (and its Sendspin group) to 50%.
 - `stop` stops the player and starts it again afterwards.
 
+</details>
+
+<details>
+<summary><b>Network and peripherals</b></summary>
+
+### Option: `enable_zeroconf`
+
+Announce the satellite on the network via mDNS (default: `true`). When turned
+off, the satellite opens no mDNS sockets and is not announced via mDNS. Home
+Assistant still discovers the app through the Supervisor; if that fails, add the
+device manually with the host IP address and port `6053`.
+
 ### Option: `peripheral_host`
 
 Bind address for the peripheral WebSocket API (default: `0.0.0.0`).
@@ -277,6 +322,10 @@ Bind address for the peripheral WebSocket API (default: `0.0.0.0`).
 ### Option: `peripheral_port`
 
 Port for the peripheral WebSocket API (default: `6055`).
+
+### Option: `disable_peripheral_api`
+
+Disable the peripheral WebSocket API entirely (default: `false`).
 
 ### Option: `peripheral_volume_step`
 
@@ -286,30 +335,24 @@ Volume change per button press, 0.0–1.0 (default: `0.05`).
 
 Seconds to wait for peripherals to register entities (default: `2.0`)
 
-### Option: `disable_peripheral_api`
+</details>
 
-Disable the peripheral WebSocket API entirely (default: `false`).
+<details>
+<summary><b>Timers and preferences</b></summary>
 
 ### Option: `timer_max_ring_seconds`
 
 Seconds after which the timer stops ringing (default: `900` which is 15 minutes).
 
-### Option: `mic_volume`
-
-Control microphone volume by fixed value (default: `1.0` which is the maximum).
-
-### Option: `mic_noise_suppression`
-
-Microphone noise suppression level (0 is disabled, 4 is max). Disabled by default.
-
-### Option: `mic_auto_gain`
-
-Automatic volume boost for microphone (0 is disabled, 31 dbfs is max). Disabled by default.
-
 ### Option: `preferences_file`
 
 Path of the JSON file that stores runtime preferences such as the volume, the
 selected wake words and the mute state (default: `/share/assist_satellite/preferences.json`).
+
+</details>
+
+<details>
+<summary><b>Logging</b></summary>
 
 ### Option: `debug_logging`
 
@@ -318,6 +361,8 @@ Enable verbose debug logging.
 ### Option: `enable_colored_debug`
 
 Print colored DEBUG messages to console. Disabled by default.
+
+</details>
 
 ## Support
 

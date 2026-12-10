@@ -1,5 +1,14 @@
 # Changelog
 
+# 2.2.1
+
+- Update to linux-voice-assistant [2.2.1](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.2.1)
+
+# 2.2.0
+
+- Update to linux-voice-assistant [2.2.0](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.2.0)
+- Timers can now be stopped from the dashboard using a switch [#713](https://github.com/OHF-Voice/linux-voice-assistant/pull/713)
+
 # 2.1.1
 
 - Update to linux-voice-assistant [2.1.1](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.1.1)

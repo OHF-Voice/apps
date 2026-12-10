@@ -10,6 +10,7 @@
 - Update to linux-voice-assistant [2.2.0](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.2.0)
 - Timers can now be stopped from the dashboard using a switch [#713](https://github.com/OHF-Voice/linux-voice-assistant/pull/713)
 - 2nd-Wake-Word Verification: Send the audio before a wake word so Home Assistant can verify it [#549](https://github.com/OHF-Voice/linux-voice-assistant/pull/549) (can be enabled via the new voice pipeline configuration option)
+- The `peripheral_startup_wait` has been replaced with status handshake: [#720](https://github.com/OHF-Voice/linux-voice-assistant/pull/720)
 
 # 2.1.1
 

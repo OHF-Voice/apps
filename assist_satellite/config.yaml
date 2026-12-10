@@ -46,7 +46,6 @@ options:
   sendspin_player_duck_mode: "pulse"
   peripheral_host: "0.0.0.0"
   peripheral_port: 6055
-  peripheral_startup_wait: 2.0
   peripheral_volume_step: 0.05
   disable_peripheral_api: false
   debug_logging: false
@@ -88,7 +87,6 @@ schema:
   peripheral_host: str
   peripheral_port: int
   peripheral_volume_step: "float(0,1)"
-  peripheral_startup_wait: float
   disable_peripheral_api: bool
   debug_logging: bool
   enable_colored_debug: bool

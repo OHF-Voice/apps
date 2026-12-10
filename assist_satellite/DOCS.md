@@ -199,6 +199,14 @@ runtime from Home Assistant voice assistant settings. See
 File name of the wake word model for the second assistant. Leave empty to use
 the default of the satellite. Can also be changed at runtime from Home Assistant.
 
+### Option: `voice_pipeline`
+
+Voice pipeline to select at startup: `standard` or `beta`. Leave empty to keep
+the saved selection (default: `standard` until changed). The selection can
+also be changed at runtime from Home Assistant. `beta` enables wake word
+verification by Home Assistant. It requires the [Voice support](https://www.home-assistant.io/integrations/voice_support) app and **Next-generation voice** enabled under **Settings > System > Labs** in
+Home Assistant.
+
 ### Option: `stop_word`
 
 ID of the stop word model (default: `stop`).
@@ -342,7 +350,7 @@ Seconds to wait for peripherals to register entities (default: `2.0`)
 
 ### Option: `timer_max_ring_seconds`
 
-Seconds after which the timer stops ringing (default: `900` which is 15 minutes).
+Seconds after which the timer stops ringing (default: `900` which is 15 minutes, `0` means infinite).
 
 ### Option: `preferences_file`
 

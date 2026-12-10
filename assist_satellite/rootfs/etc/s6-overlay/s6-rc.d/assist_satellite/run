@@ -31,7 +31,17 @@ if bashio::config.has_value 'wake_word_2'; then
     extra_args+=('--wake-model-2' "$(bashio::config 'wake_word_2')")
 fi
 
-# mDNS announcement (LVA >= 2.0.0, enabled by default upstream).
+# Optional voice pipeline; leave unset to keep the saved selection.
+if bashio::config.has_value 'voice_pipeline'; then
+    declare voice_pipeline
+    voice_pipeline="$(bashio::config 'voice_pipeline')"
+    if [[ "${voice_pipeline}" == 'beta' ]]; then
+        voice_pipeline='second_verification'
+    fi
+    extra_args+=('--voice-pipeline' "${voice_pipeline}")
+fi
+
+# mDNS announcement (LVA V2 and above, enabled by default upstream).
 # Home Assistant is still told about the satellite through Supervisor
 # discovery, see the discovery service.
 if bashio::config.false 'enable_zeroconf'; then

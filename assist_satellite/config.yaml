@@ -71,6 +71,7 @@ schema:
   refractory_seconds: float
   continue_conversation_delay: float
   enable_thinking_sound: bool
+  enable_continue_conversation_sound: bool
   wakeup_sound: str
   processing_sound: str
   timer_sound: str

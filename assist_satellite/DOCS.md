@@ -270,6 +270,9 @@ Sound played when the voice pipeline ends without a response (e.g. no speech det
 Play a short sound while the assistant processes a request (default: `false`).
 Can be toggled at runtime from the Home Assistant device page.
 
+### Option: `enable_continue_conversation_sound`
+Play a short sound when the assistant opens the mic for continued conversation (default: `false`).
+
 </details>
 
 <details>

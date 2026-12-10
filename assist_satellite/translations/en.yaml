@@ -64,6 +64,11 @@ configuration:
     description: >-
       Play a short processing sound while the assistant is thinking. Can also
       be toggled at runtime from the Home Assistant device page.
+  enable_continue_conversation_sound:
+    name: Continue conversation sound
+    description: >-
+      Play a short sound when the assistant opens the mic for continued
+      conversation.
   listen_during_wake_sound:
     name: Listen during wake sound
     description: >-

@@ -3,6 +3,7 @@
 # 2.2.1
 
 - Update to linux-voice-assistant [2.2.1](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.2.1)
+- Add the option to enable continue conversation sound
 
 # 2.2.0
 

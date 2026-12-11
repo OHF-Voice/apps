@@ -40,6 +40,12 @@ configuration:
     description: >-
       File name of the wake word model for the second assistant. Leave empty to
       use the default of the satellite.
+  voice_pipeline:
+    name: Voice pipeline
+    description: >-
+      Voice pipeline to select at startup: standard or beta. Leave empty to keep
+      the saved selection. The selection can also be changed at runtime from
+      Home Assistant.
   stop_word:
     name: Stop word
     description: >-
@@ -58,6 +64,11 @@ configuration:
     description: >-
       Play a short processing sound while the assistant is thinking. Can also
       be toggled at runtime from the Home Assistant device page.
+  enable_continue_conversation_sound:
+    name: Continue conversation sound
+    description: >-
+      Play a short sound when the assistant opens the mic for continued
+      conversation.
   listen_during_wake_sound:
     name: Listen during wake sound
     description: >-
@@ -171,10 +182,6 @@ configuration:
     description: >-
       Volume change applied per peripheral button press, between 0.0 and 1.0
       (default: 0.05).
-  peripheral_startup_wait:
-    name: Peripheral startup wait
-    description: >-
-      Seconds to wait for peripherals to register entities (default: `2.0`)
   disable_peripheral_api:
     name: Disable peripheral API
     description: >-

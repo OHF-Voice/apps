@@ -1,5 +1,5 @@
 ---
-version: 2.1.1
+version: 2.2.1
 slug: assist_satellite
 name: Assist Satellite
 description: Turn HA host into a voice assistant with a connected microphone and speaker
@@ -25,9 +25,11 @@ options:
   music_output_device: ""
   wake_word: "okay_nabu"
   wake_word_2: ""
+  voice_pipeline: null
   stop_word: "stop"
   refractory_seconds: 2.0
   continue_conversation_delay: 0.5
+  enable_continue_conversation_sound: false
   enable_thinking_sound: false
   listen_during_wake_sound: false
   wakeup_sound: "/usr/src/sounds/wake_word_triggered.flac"
@@ -44,7 +46,6 @@ options:
   sendspin_player_duck_mode: "pulse"
   peripheral_host: "0.0.0.0"
   peripheral_port: 6055
-  peripheral_startup_wait: 2.0
   peripheral_volume_step: 0.05
   disable_peripheral_api: false
   debug_logging: false
@@ -65,10 +66,12 @@ schema:
   music_output_device: str?
   wake_word: str
   wake_word_2: str?
+  voice_pipeline: "list(standard|beta)?"
   stop_word: str
   refractory_seconds: float
   continue_conversation_delay: float
   enable_thinking_sound: bool
+  enable_continue_conversation_sound: bool
   wakeup_sound: str
   processing_sound: str
   timer_sound: str
@@ -84,7 +87,6 @@ schema:
   peripheral_host: str
   peripheral_port: int
   peripheral_volume_step: "float(0,1)"
-  peripheral_startup_wait: float
   disable_peripheral_api: bool
   debug_logging: bool
   enable_colored_debug: bool

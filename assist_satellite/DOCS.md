@@ -199,6 +199,14 @@ runtime from Home Assistant voice assistant settings. See
 File name of the wake word model for the second assistant. Leave empty to use
 the default of the satellite. Can also be changed at runtime from Home Assistant.
 
+### Option: `voice_pipeline`
+
+Voice pipeline to select at startup: `standard` or `beta`. Leave empty to keep
+the saved selection (default: `standard` until changed). The selection can
+also be changed at runtime from Home Assistant. `beta` enables wake word
+verification by Home Assistant. It requires the [Voice support](https://www.home-assistant.io/integrations/voice_support) app and **Next-generation voice** enabled under **Settings > System > Labs** in
+Home Assistant.
+
 ### Option: `stop_word`
 
 ID of the stop word model (default: `stop`).
@@ -261,6 +269,9 @@ Sound played when the voice pipeline ends without a response (e.g. no speech det
 
 Play a short sound while the assistant processes a request (default: `false`).
 Can be toggled at runtime from the Home Assistant device page.
+
+### Option: `enable_continue_conversation_sound`
+Play a short sound when the assistant opens the mic for continued conversation (default: `false`).
 
 </details>
 
@@ -331,10 +342,6 @@ Disable the peripheral WebSocket API entirely (default: `false`).
 
 Volume change per button press, 0.0–1.0 (default: `0.05`).
 
-### Option: `peripheral_startup_wait`
-
-Seconds to wait for peripherals to register entities (default: `2.0`)
-
 </details>
 
 <details>
@@ -342,7 +349,7 @@ Seconds to wait for peripherals to register entities (default: `2.0`)
 
 ### Option: `timer_max_ring_seconds`
 
-Seconds after which the timer stops ringing (default: `900` which is 15 minutes).
+Seconds after which the timer stops ringing (default: `900` which is 15 minutes, `0` means infinite).
 
 ### Option: `preferences_file`
 

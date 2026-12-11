@@ -342,10 +342,6 @@ Disable the peripheral WebSocket API entirely (default: `false`).
 
 Volume change per button press, 0.0–1.0 (default: `0.05`).
 
-### Option: `peripheral_startup_wait`
-
-Seconds to wait for peripherals to register entities (default: `2.0`)
-
 </details>
 
 <details>

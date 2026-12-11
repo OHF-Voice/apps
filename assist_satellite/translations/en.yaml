@@ -182,10 +182,6 @@ configuration:
     description: >-
       Volume change applied per peripheral button press, between 0.0 and 1.0
       (default: 0.05).
-  peripheral_startup_wait:
-    name: Peripheral startup wait
-    description: >-
-      Seconds to wait for peripherals to register entities (default: `2.0`)
   disable_peripheral_api:
     name: Disable peripheral API
     description: >-

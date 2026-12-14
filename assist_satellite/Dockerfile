@@ -43,6 +43,9 @@ RUN \
     && pip3 install --no-cache-dir \
         "linux-voice-assistant @ https://github.com/OHF-Voice/linux-voice-assistant/archive/refs/tags/v${LINUX_VOICE_ASSISTANT_VERSION}.tar.gz" \
     \
+    && apt-get purge --yes --auto-remove \
+      build-essential \
+      libmpv-dev \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

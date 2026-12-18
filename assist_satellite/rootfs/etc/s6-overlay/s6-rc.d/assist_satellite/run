@@ -23,7 +23,7 @@ fi
 
 # Continue conversation sound (sound played when assistant is ready to continue conversation)
 if bashio::config.true 'enable_continue_conversation_sound'; then
-    extra_args+=('--enable-continue-conversation-sound')
+    extra_args+=('--enable-continue-conversation-sound' '1')
 fi
 
 # Listen during wake sound (Start listening while the wake sound is still playing)

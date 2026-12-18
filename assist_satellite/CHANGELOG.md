@@ -1,5 +1,9 @@
 # Changelog
 
+# 2.2.2
+
+- Fix startup failure when `enable_continue_conversation_sound` is enabled [#49](https://github.com/OHF-Voice/apps/issues/49)
+
 # 2.2.1
 
 - Update to linux-voice-assistant [2.2.1](https://github.com/OHF-Voice/linux-voice-assistant/releases/tag/v2.2.1)

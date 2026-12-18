@@ -1,5 +1,9 @@
 # Changelog
 
+# 2.2.3
+
+- Fix startup failure caused by the empty `voice_pipeline` default being rejected by Supervisor [#47](https://github.com/OHF-Voice/apps/issues/47)
+
 # 2.2.2
 
 - Fix startup failure when `enable_continue_conversation_sound` is enabled [#49](https://github.com/OHF-Voice/apps/issues/49)

@@ -1,5 +1,5 @@
 ---
-version: 2.2.2
+version: 2.2.3
 slug: assist_satellite
 name: Assist Satellite
 description: Turn HA host into a voice assistant with a connected microphone and speaker
@@ -25,7 +25,6 @@ options:
   music_output_device: ""
   wake_word: "okay_nabu"
   wake_word_2: ""
-  voice_pipeline: null
   stop_word: "stop"
   refractory_seconds: 2.0
   continue_conversation_delay: 0.5

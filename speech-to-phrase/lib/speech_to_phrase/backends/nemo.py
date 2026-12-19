@@ -51,6 +51,13 @@ class NemoCtcModel(AcousticModel):
         options = ort.SessionOptions()
         options.inter_op_num_threads = 1
         options.intra_op_num_threads = num_threads
+        # Treat denormal floats as zero. An exported model can carry denormal
+        # weights -- stt_de_citrinet_1024 has 3.8 million of them, 2.7% of the
+        # model -- and on x86 every multiply-add that touches one leaves the
+        # fast path for a microcode assist. That model runs about 8x slower
+        # without this, for log-probabilities that are identical to the last
+        # bit: a value below 1e-38 never changes a float32 sum of ordinary ones.
+        options.add_session_config_entry("session.set_denormal_as_zero", "1")
         self._session = ort.InferenceSession(
             str(onnx_path),
             sess_options=options,

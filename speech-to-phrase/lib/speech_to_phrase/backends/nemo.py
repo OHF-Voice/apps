@@ -5,6 +5,7 @@ The exported ONNX takes log-mel features (``audio_signal`` ``[B, 80, T]``) plus 
 is reproduced in :mod:`speech_to_phrase.features`.
 """
 
+import os
 from pathlib import Path
 from typing import List, Optional
 
@@ -22,6 +23,26 @@ def _find_onnx(model_dir: Path) -> Path:
     return onnx_files[0]
 
 
+# More intra-op threads than this stop paying for themselves on a command-length
+# utterance.
+MAX_THREADS = 4
+
+
+def default_num_threads() -> int:
+    """Intra-op threads to use: the CPUs this process may run on, at most 4.
+
+    onnxruntime's intra-op workers busy-wait, so more threads than CPUs is not
+    merely useless: the spinning threads take the CPUs from the ones doing the
+    work. With 4 threads on a 2-vCPU machine -- an ordinary Home Assistant OS
+    virtual machine -- inference took 1.4 to 2.8 times as long as with 2.
+    """
+    try:
+        available = len(os.sched_getaffinity(0))
+    except AttributeError:  # not Linux
+        available = os.cpu_count() or 1
+    return max(1, min(MAX_THREADS, available))
+
+
 class NemoCtcModel(AcousticModel):
     def __init__(
         self,
@@ -29,10 +50,12 @@ class NemoCtcModel(AcousticModel):
         onnx_path: Optional[Path] = None,
         spm_model: Optional[Path] = None,
         providers: Optional[List[str]] = None,
-        num_threads: int = 4,
+        num_threads: Optional[int] = None,
     ):
         import onnxruntime as ort
 
+        if num_threads is None:
+            num_threads = default_num_threads()
         if num_threads < 1:
             raise ValueError("num_threads must be at least 1")
 

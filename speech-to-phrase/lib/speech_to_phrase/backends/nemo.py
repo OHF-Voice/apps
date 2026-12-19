@@ -34,7 +34,8 @@ def default_num_threads() -> int:
     onnxruntime's intra-op workers busy-wait, so more threads than CPUs is not
     merely useless: the spinning threads take the CPUs from the ones doing the
     work. With 4 threads on a 2-vCPU machine -- an ordinary Home Assistant OS
-    virtual machine -- inference took 1.4 to 2.8 times as long as with 2.
+    virtual machine -- inference took 1.4 to 3 times as long as with 2,
+    depending on the model.
     """
     try:
         available = len(os.sched_getaffinity(0))

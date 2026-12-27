@@ -1,5 +1,5 @@
 ---
-version: 2.2.2
+version: 2.2.3
 slug: assist_satellite
 name: Assist Satellite
 description: Turn HA host into a voice assistant with a connected microphone and speaker
@@ -9,8 +9,6 @@ arch:
   - amd64
   - aarch64
 init: false
-discovery:
-  - esphome
 map:
   - share:rw
   # Read-only access to the config folders of other apps. Needed to reach the

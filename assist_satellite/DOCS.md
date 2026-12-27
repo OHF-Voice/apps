@@ -322,9 +322,9 @@ How the Sendspin player is ducked (default: `pulse`):
 ### Option: `enable_zeroconf`
 
 Announce the satellite on the network via mDNS (default: `true`). When turned
-off, the satellite opens no mDNS sockets and is not announced via mDNS. Home
-Assistant still discovers the app through the Supervisor; if that fails, add the
-device manually with the host IP address and port `6053`.
+off, the satellite opens no mDNS sockets and Home Assistant does not discover it
+automatically. In that case, add the device manually in the ESPHome integration
+with the host IP address and the configured port (default: `6053`).
 
 ### Option: `peripheral_host`
 

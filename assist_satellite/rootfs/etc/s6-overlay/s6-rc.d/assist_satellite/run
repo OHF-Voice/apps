@@ -47,8 +47,8 @@ if bashio::config.has_value 'voice_pipeline'; then
 fi
 
 # mDNS announcement (LVA V2 and above, enabled by default upstream).
-# Home Assistant is still told about the satellite through Supervisor
-# discovery, see the discovery service.
+# This is how Home Assistant discovers the satellite. Do not use Supervisor
+# discovery for it: the "esphome" service is reserved for the ESPHome dashboard.
 if bashio::config.false 'enable_zeroconf'; then
     extra_args+=('--enable-zeroconf' '0')
 fi

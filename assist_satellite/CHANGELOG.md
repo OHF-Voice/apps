@@ -1,5 +1,9 @@
 # Changelog
 
+# 2.2.3
+
+- Stop sending an `esphome` Supervisor discovery message. Home Assistant reserves it for the ESPHome Device Builder dashboard, so it failed with `KeyError: 'host'` at startup. The satellite is still discovered via mDNS [#55](https://github.com/OHF-Voice/apps/issues/55)
+
 # 2.2.2
 
 - Fix startup failure when `enable_continue_conversation_sound` is enabled [#49](https://github.com/OHF-Voice/apps/issues/49)
